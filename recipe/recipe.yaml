@@ -1,0 +1,67 @@
+schema_version: 1
+
+context:
+  version: "1.0.0"
+
+package:
+  name: r-rmacrostrat
+  version: ${{ version }}
+
+source:
+  url:
+    - ${{ cran_mirror }}/src/contrib/rmacrostrat_${{ version }}.tar.gz
+    - ${{ cran_mirror }}/src/contrib/Archive/rmacrostrat/rmacrostrat_${{ version }}.tar.gz
+  sha256: c0ec17230a4d568463a8aeea2e565815d857f775675104ef42cdaea9d55709a7
+
+build:
+  number: 1
+  noarch: generic
+  script: ${{ R }} CMD INSTALL --build .
+
+requirements:
+  host:
+    - r-base
+    - r-curl
+    - r-geojsonsf
+    - r-httr
+    - r-jsonlite
+    - r-sf
+  run:
+    - r-base
+    - r-curl
+    - r-geojsonsf
+    - r-httr
+    - r-jsonlite
+    - r-sf
+
+tests:
+  - r:
+      libraries:
+        - rmacrostrat
+  - files:
+      source:
+        - tests/
+    requirements:
+      run:
+        - r-testthat
+    script:
+      - Rscript -e "testthat::test_file('tests/testthat.R', stop_on_failure=TRUE)"
+
+about:
+  homepage: https://rmacrostrat.palaeoverse.org/
+  license: GPL-3.0-or-later
+  summary: Fetch Geologic Data from the 'Macrostrat' Platform
+  description: |
+    Work with the 'Macrostrat' (<https://macrostrat.org/>) Web Service
+    (v.2, <https://macrostrat.org/api/v2>) to fetch geological data relevant
+    to the spatial and temporal distribution of sedimentary, igneous, and
+    metamorphic rocks as well as data extracted from them.
+  license_file:
+    - ${{ PREFIX }}/lib/R/share/licenses/GPL-3
+  repository: https://github.com/palaeoverse/rmacrostrat
+  documentation: https://rmacrostrat.palaeoverse.org/
+
+extra:
+  recipe-maintainers:
+    - conda-forge/r
+    - LewisAJones
